@@ -80,6 +80,7 @@ def delete_task(task_id):
         conn.execute("DELETE FROM tasks WHERE id = %s", (task_id,))
     return redirect(url_for("index"))
 
+
 @app.route("/health")
 def health():
     try:
