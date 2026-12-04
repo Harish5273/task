@@ -1,0 +1,39 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>{{ 'Edit Task' if task else 'Add Task' }}</title>
+  <style>
+    *{box-sizing:border-box}body{margin:0;background:#f4f6fb;font-family:Arial,sans-serif;color:#202b42}
+    header{background:#243b70;color:white;padding:22px 8%}.container{max-width:600px;margin:45px auto;padding:30px;background:white;border-radius:12px;box-shadow:0 5px 20px #0000000d}
+    label{display:block;margin:18px 0 8px;font-weight:bold}input,textarea,select{width:100%;padding:12px;border:1px solid #ccd2df;border-radius:6px;font-size:15px}
+    textarea{min-height:110px;resize:vertical}.buttons{display:flex;gap:12px;margin-top:25px}
+    button,.cancel{padding:12px 20px;border:0;border-radius:6px;cursor:pointer;text-decoration:none;font-size:15px}
+    button{background:#315ee8;color:white}.cancel{background:#eee;color:#333}
+  </style>
+</head>
+<body>
+<header><h2>Task Manager</h2></header>
+<div class="container">
+  <h1>{{ 'Edit Task' if task else 'Add New Task' }}</h1>
+  <p>Enter your task details below.</p>
+  <form method="POST">
+    <label for="title">Task Title</label>
+    <input id="title" type="text" name="title" value="{{ task.title if task else '' }}" placeholder="Enter task title" required>
+    <label for="description">Description</label>
+    <textarea id="description" name="description" placeholder="Enter task description">{{ task.description if task else '' }}</textarea>
+    <label for="status">Status</label>
+    <select id="status" name="status">
+      <option value="Pending" {% if not task or task.status == 'Pending' %}selected{% endif %}>Pending</option>
+      <option value="In Progress" {% if task and task.status == 'In Progress' %}selected{% endif %}>In Progress</option>
+      <option value="Completed" {% if task and task.status == 'Completed' %}selected{% endif %}>Completed</option>
+    </select>
+    <div class="buttons">
+      <button type="submit">{{ 'Update Task' if task else 'Save Task' }}</button>
+      <a class="cancel" href="{{ url_for('index') }}">Cancel</a>
+    </div>
+  </form>
+</div>
+</body>
+</html>

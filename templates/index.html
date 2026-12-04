@@ -1,0 +1,49 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Task Manager</title>
+  <style>
+    *{box-sizing:border-box}body{margin:0;font-family:Arial,sans-serif;background:#f4f6fb;color:#202b42}
+    header{background:#243b70;color:white;padding:22px 8%;display:flex;justify-content:space-between;align-items:center}
+    main{max-width:1050px;margin:40px auto;padding:0 20px}.top{display:flex;justify-content:space-between;align-items:center;margin-bottom:25px}
+    .add,.edit,.delete{padding:10px 15px;border:0;border-radius:6px;text-decoration:none;cursor:pointer;font-weight:bold}
+    .add{background:#315ee8;color:white}.edit{background:#e9efff;color:#2448ae}.delete{background:#ffe8e8;color:#c22}
+    table{width:100%;border-collapse:collapse;background:white;border-radius:10px;overflow:hidden}
+    th,td{padding:17px;text-align:left;border-bottom:1px solid #eee}th{background:#edf1fa}
+    .status{padding:6px 10px;border-radius:20px;background:#e7f7ed;color:#18834a}
+    .actions{display:flex;gap:8px;align-items:center}.actions form{margin:0}
+    .empty{text-align:center;padding:45px;color:#777}
+    @media(max-width:650px){main{overflow-x:auto}table{min-width:650px}}
+  </style>
+</head>
+<body>
+<header><h2>Task Manager</h2><span>My Workspace</span></header>
+<main>
+  <div class="top">
+    <div><h1>My Tasks</h1><p>Manage your daily activities</p></div>
+    <a href="{{ url_for('new_task') }}" class="add">+ Add Task</a>
+  </div>
+  <table>
+    <thead><tr><th>ID</th><th>Task</th><th>Description</th><th>Status</th><th>Actions</th></tr></thead>
+    <tbody>
+    {% for task in tasks %}
+      <tr>
+        <td>{{ task.id }}</td><td>{{ task.title }}</td><td>{{ task.description }}</td>
+        <td><span class="status">{{ task.status }}</span></td>
+        <td><div class="actions">
+          <a class="edit" href="{{ url_for('edit_task', task_id=task.id) }}">Edit</a>
+          <form method="POST" action="{{ url_for('delete_task', task_id=task.id) }}" onsubmit="return confirm('Delete this task?')">
+            <button class="delete" type="submit">Delete</button>
+          </form>
+        </div></td>
+      </tr>
+    {% else %}
+      <tr><td colspan="5" class="empty">No tasks yet. Add your first task!</td></tr>
+    {% endfor %}
+    </tbody>
+  </table>
+</main>
+</body>
+</html>
